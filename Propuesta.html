@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta — Sistema de Gestión para Salón de Belleza</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --coral: #FF6B6B;
+  --coral-deep: #EE5A5A;
+  --coral-light: #FF8E8E;
+  --gold: #F4C753;
+  --gold-warm: #F2B830;
+  --gold-soft: #FFF3D0;
+  --teal: #2EC4B6;
+  --teal-deep: #1DA99C;
+  --teal-light: #5EDDD1;
+  --navy: #1A1A2E;
+  --navy-soft: #2D2D44;
+  --plum: #6C5CE7;
+  --plum-light: #A29BFE;
+  --rose: #FD79A8;
+  --white: #FFFFFF;
+  --cream: #FFF9F5;
+  --cream-warm: #FFF5EE;
+  --gray-100: #F8F9FA;
+  --gray-200: #E9ECEF;
+  --gray-500: #6C757D;
+  --gray-700: #495057;
+  --gray-900: #212529;
+  --text-dark: #1A1A2E;
+  --text-mid: #555570;
+  --text-light: #8888A0;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-xl: 48px;
+  --shadow-soft: 0 4px 24px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 40px rgba(0,0,0,0.10);
+  --shadow-lg: 0 16px 64px rgba(0,0,0,0.12);
+  --shadow-glow-coral: 0 8px 40px rgba(255,107,107,0.25);
+  --shadow-glow-teal: 0 8px 40px rgba(46,196,182,0.25);
+  --shadow-glow-gold: 0 8px 40px rgba(244,199,83,0.30);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── UTILITY ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ── ANIMATED GRADIENT BG ── */
+.gradient-bg {
+  background: linear-gradient(135deg, var(--navy) 0%, #2D1B69 30%, var(--navy-soft) 60%, #1A2740 100%);
+  position: relative;
+  overflow: hidden;
+}
+.gradient-bg::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 50%, rgba(255,107,107,0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 50%, rgba(46,196,182,0.12) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 80%, rgba(244,199,83,0.08) 0%, transparent 50%);
+  animation: gradientFloat 15s ease-in-out infinite;
+}
+@keyframes gradientFloat {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(2%, -2%) rotate(1deg); }
+  66% { transform: translate(-1%, 1%) rotate(-0.5deg); }
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px;
+  position: relative;
+}
+.hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 100px;
+  padding: 10px 24px;
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  animation: fadeUp 0.8s ease-out 0.2s both;
+}
+.hero-badge .dot {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s ease-out 0.4s both;
+}
+.hero h1 em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--coral), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto 48px;
+  font-weight: 300;
+  animation: fadeUp 0.8s ease-out 0.6s both;
+}
+
+.hero-client {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-md);
+  padding: 20px 32px;
+  animation: fadeUp 0.8s ease-out 0.8s both;
+}
+.hero-client-avatar {
+  width: 52px; height: 52px;
+  background: linear-gradient(135deg, var(--coral), var(--rose));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+}
+.hero-client-info { text-align: left; }
+.hero-client-label { font-size: 0.75rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+.hero-client-name { font-family: 'Outfit', sans-serif; font-size: 1.15rem; color: var(--white); font-weight: 600; margin-top: 2px; }
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.3);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: fadeUp 0.8s ease-out 1.2s both;
+}
+.scroll-indicator .arrow {
+  width: 24px; height: 24px;
+  border-right: 2px solid rgba(255,255,255,0.3);
+  border-bottom: 2px solid rgba(255,255,255,0.3);
+  transform: rotate(45deg);
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50% { transform: rotate(45deg) translateY(6px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTION COMMON ── */
+section { padding: 100px 0; }
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+.section-label .icon-circle {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+.section-desc {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+  max-width: 640px;
+  font-weight: 300;
+}
+
+/* ── PROBLEMS ── */
+.problems { background: var(--white); }
+.problems .section-label { color: var(--coral); }
+.problems .section-label .icon-circle { background: rgba(255,107,107,0.12); }
+.problems .section-title span { color: var(--coral); }
+
+.problems-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+.problem-card {
+  background: var(--cream-warm);
+  border-radius: var(--radius-md);
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid transparent;
+}
+.problem-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(255,107,107,0.15);
+}
+.problem-card .card-icon {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--coral), var(--coral-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-glow-coral);
+}
+.problem-card h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--navy);
+}
+.problem-card p {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.5;
+}
+
+/* ── SOLUTION ── */
+.solution { background: var(--cream); }
+.solution .section-label { color: var(--teal); }
+.solution .section-label .icon-circle { background: rgba(46,196,182,0.12); }
+
+.solution-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+}
+@media (max-width: 768px) { .solution-cards { grid-template-columns: 1fr; } }
+
+.solution-card {
+  border-radius: var(--radius-lg);
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.solution-card:hover { transform: translateY(-4px); }
+.solution-card.web {
+  background: linear-gradient(160deg, var(--teal), var(--teal-deep));
+  color: white;
+  box-shadow: var(--shadow-glow-teal);
+}
+.solution-card.mobile {
+  background: linear-gradient(160deg, var(--plum), #5A4BD1);
+  color: white;
+  box-shadow: 0 8px 40px rgba(108,92,231,0.25);
+}
+.solution-card .emoji-big { font-size: 3rem; margin-bottom: 20px; display: block; }
+.solution-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.solution-card p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  font-weight: 300;
+}
+.solution-card .features-mini {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.solution-card .features-mini span {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* ── MODULES ── */
+.modules { background: var(--navy); color: var(--white); position: relative; overflow: hidden; }
+.modules::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 20% 80%, rgba(46,196,182,0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(244,199,83,0.06) 0%, transparent 50%);
+}
+.modules .section-label { color: var(--gold); }
+.modules .section-label .icon-circle { background: rgba(244,199,83,0.15); }
+.modules .section-desc { color: rgba(255,255,255,0.55); }
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+  position: relative;
+  z-index: 1;
+}
+.module-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-md);
+  padding: 32px 28px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+.module-card:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.15);
+  transform: translateY(-4px);
+}
+.module-card .mod-icon {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  display: block;
+}
+.module-card h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.module-card p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.5;
+}
+
+/* ── MONEY CONTROL ── */
+.money { background: var(--white); }
+.money .section-label { color: var(--gold-warm); }
+.money .section-label .icon-circle { background: rgba(244,199,83,0.15); }
+
+.money-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+}
+@media (max-width: 768px) { .money-grid { grid-template-columns: 1fr; } }
+
+.money-card {
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  border: 1px solid rgba(244,199,83,0.15);
+  transition: all 0.3s ease;
+}
+.money-card:hover {
+  box-shadow: var(--shadow-glow-gold);
+  transform: translateY(-4px);
+}
+.money-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.money-card .card-header .icon-box {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-warm));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  box-shadow: var(--shadow-glow-gold);
+}
+.money-card .card-header h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.money-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.money-card ul li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.4;
+}
+.money-card ul li .check {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: var(--gold-warm);
+  margin-top: 1px;
+}
+
+/* ── BENEFITS ── */
+.benefits { background: var(--cream); }
+.benefits .section-label { color: var(--teal); }
+.benefits .section-label .icon-circle { background: rgba(46,196,182,0.12); }
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+.benefit-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 32px 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+.benefit-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(46,196,182,0.15);
+}
+.benefit-card .b-icon {
+  flex-shrink: 0;
+  width: 52px; height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+.benefit-card:nth-child(1) .b-icon { background: rgba(46,196,182,0.12); }
+.benefit-card:nth-child(2) .b-icon { background: rgba(255,107,107,0.12); }
+.benefit-card:nth-child(3) .b-icon { background: rgba(244,199,83,0.15); }
+.benefit-card:nth-child(4) .b-icon { background: rgba(108,92,231,0.12); }
+.benefit-card:nth-child(5) .b-icon { background: rgba(253,121,168,0.12); }
+.benefit-card:nth-child(6) .b-icon { background: rgba(46,196,182,0.12); }
+.benefit-card h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.benefit-card p {
+  font-size: 0.92rem;
+  color: var(--text-mid);
+  line-height: 1.5;
+}
+
+/* ── OWNER VALUE ── */
+.owner-value {
+  background: linear-gradient(160deg, #FFF5F5, #FFF0E8, #FFF8F0);
+}
+.owner-value .section-label { color: var(--coral); }
+.owner-value .section-label .icon-circle { background: rgba(255,107,107,0.12); }
+
+.owner-list {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 700px;
+}
+.owner-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.3s ease;
+  border-left: 4px solid var(--coral-light);
+}
+.owner-item:hover {
+  transform: translateX(8px);
+  box-shadow: var(--shadow-md);
+  border-left-color: var(--coral);
+}
+.owner-item .num {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--coral), var(--coral-light));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.owner-item p {
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+/* ── TIMELINE ── */
+.timeline-section { background: var(--white); }
+.timeline-section .section-label { color: var(--plum); }
+.timeline-section .section-label .icon-circle { background: rgba(108,92,231,0.12); }
+
+.timeline {
+  margin-top: 48px;
+  display: flex;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+}
+@media (max-width: 768px) { .timeline { flex-direction: column; gap: 16px; } }
+
+.timeline-step {
+  flex: 1;
+  text-align: center;
+  padding: 32px 20px;
+  position: relative;
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+}
+.timeline-step:hover { transform: translateY(-4px); }
+.timeline-step .step-num {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+}
+.timeline-step:nth-child(1) .step-num { background: linear-gradient(135deg, var(--coral), var(--rose)); }
+.timeline-step:nth-child(2) .step-num { background: linear-gradient(135deg, var(--gold), var(--gold-warm)); }
+.timeline-step:nth-child(3) .step-num { background: linear-gradient(135deg, var(--teal), var(--teal-deep)); }
+.timeline-step:nth-child(4) .step-num { background: linear-gradient(135deg, var(--plum), var(--plum-light)); }
+.timeline-step:nth-child(5) .step-num { background: linear-gradient(135deg, var(--coral), var(--gold)); }
+
+.timeline-step h4 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.timeline-step p {
+  font-size: 0.85rem;
+  color: var(--text-mid);
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.timeline-step .time-badge {
+  display: inline-block;
+  background: var(--cream);
+  border-radius: 100px;
+  padding: 4px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-mid);
+}
+
+.total-time {
+  margin-top: 32px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-soft));
+  border-radius: var(--radius-md);
+  padding: 24px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.total-time .tt-icon { font-size: 1.5rem; }
+.total-time span {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.03em;
+}
+.total-time strong {
+  color: var(--gold);
+  font-size: 1.4rem;
+}
+
+/* ── INVESTMENT ── */
+.investment {
+  background: linear-gradient(160deg, var(--navy) 0%, #1E1A3A 40%, var(--navy-soft) 100%);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.investment::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(244,199,83,0.1) 0%, transparent 60%);
+}
+.investment .container { position: relative; z-index: 1; }
+.investment .section-label { color: var(--gold); }
+.investment .section-label .icon-circle { background: rgba(244,199,83,0.15); }
+.investment .section-desc { color: rgba(255,255,255,0.55); }
+
+.price-hero {
+  margin-top: 48px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+.price-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+.price-amount {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--gold), #FFD700, var(--gold-warm));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+.price-includes {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.45);
+  font-weight: 300;
+}
+
+.payment-plan {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 768px) { .payment-plan { grid-template-columns: 1fr; } }
+
+.payment-step {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.payment-step:hover { background: rgba(255,255,255,0.07); transform: translateY(-3px); }
+.payment-step .pct {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.payment-step:nth-child(1) .pct { color: var(--coral); }
+.payment-step:nth-child(2) .pct { color: var(--teal); }
+.payment-step:nth-child(3) .pct { color: var(--gold); }
+.payment-step .pct-desc {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+}
+
+.guarantee-bar {
+  margin-top: 32px;
+  background: rgba(46,196,182,0.08);
+  border: 1px solid rgba(46,196,182,0.15);
+  border-radius: var(--radius-md);
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.guarantee-bar .g-icon { font-size: 1.5rem; }
+.guarantee-bar p {
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+}
+.guarantee-bar strong { color: var(--teal-light); }
+
+/* ── CTA ── */
+.cta {
+  background: linear-gradient(135deg, var(--coral), var(--coral-deep), var(--rose));
+  padding: 100px 0;
+  text-align: center;
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+}
+.cta .container { position: relative; z-index: 1; }
+.cta h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: 20px;
+  line-height: 1.15;
+}
+.cta p {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.15rem;
+  opacity: 0.85;
+  max-width: 550px;
+  margin: 0 auto 40px;
+  font-weight: 300;
+  line-height: 1.6;
+}
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--white);
+  color: var(--coral-deep);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 18px 40px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  text-decoration: none;
+}
+.cta-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 48px rgba(0,0,0,0.2);
+}
+
+.cta-footer {
+  margin-top: 48px;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  padding: 32px 24px;
+  font-size: 0.85rem;
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  section { padding: 70px 0; }
+  .problems-grid, .benefits-grid { grid-template-columns: 1fr; }
+  .modules-grid { grid-template-columns: 1fr 1fr; }
+  .timeline { flex-direction: column; }
+  .price-hero { padding: 32px 24px; }
+  .payment-plan { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .modules-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero gradient-bg">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Stack Vision Software — Marzo 2026
+    </div>
+    <h1>Tu Salón, <em>Más Organizado</em> y Profesional</h1>
+    <p class="hero-sub">Una solución tecnológica diseñada para transformar la forma en que gestionas tu negocio, atiendes a tus clientes y controlas tus ingresos.</p>
+    <div class="hero-client">
+      <div class="hero-client-avatar">X</div>
+      <div class="hero-client-info">
+        <div class="hero-client-label">Preparado para</div>
+        <div class="hero-client-name">Xiomara Ochoa</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Descubre más</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ═══════ PROBLEMS ═══════ -->
+<section class="problems">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="icon-circle">⚡</span>
+      Situación Actual
+    </div>
+    <h2 class="section-title reveal">¿Qué Sucede <span>Hoy</span> en tu Salón?</h2>
+    <p class="section-desc reveal">Muchos salones enfrentan estos desafíos a diario. La buena noticia es que tienen solución.</p>
+
+    <div class="problems-grid">
+      <div class="problem-card reveal">
+        <div class="card-icon">📱</div>
+        <h3>Citas por WhatsApp o llamadas</h3>
+        <p>Confusiones, olvidos, dobles reservas y retrasos que afectan la experiencia de tus clientes.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-1">
+        <div class="card-icon">💰</div>
+        <h3>Sin control de caja</h3>
+        <p>No se sabe con certeza cuánto dinero entró, quién cobró o si falta algo al final del día.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-2">
+        <div class="card-icon">📦</div>
+        <h3>Inventario sin registro</h3>
+        <p>Se agotan productos sin aviso, se pierden insumos y las compras se hacen a ciegas.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-3">
+        <div class="card-icon">👥</div>
+        <h3>Personal sin herramienta</h3>
+        <p>Horarios, roles y tareas se manejan de forma informal, lo que genera conflictos y desorden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SOLUTION ═══════ -->
+<section class="solution">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="icon-circle">✨</span>
+      Nuestra Solución
+    </div>
+    <h2 class="section-title reveal">Dos Herramientas, <br>Un Solo Objetivo</h2>
+    <p class="section-desc reveal">Una plataforma completa diseñada especialmente para salones de belleza.</p>
+
+    <div class="solution-cards">
+      <div class="solution-card web reveal">
+        <span class="emoji-big">🖥️</span>
+        <h3>Panel Web Administrativo</h3>
+        <p>Desde tu computadora o tablet, podrás administrar todo en un solo lugar: citas, empleados, pagos, inventario, caja y reportes, en tiempo real.</p>
+        <div class="features-mini">
+          <span>Citas</span>
+          <span>Empleados</span>
+          <span>Pagos</span>
+          <span>Caja</span>
+          <span>Inventario</span>
+          <span>Reportes</span>
+        </div>
+      </div>
+      <div class="solution-card mobile reveal reveal-delay-1">
+        <span class="emoji-big">📲</span>
+        <h3>App Móvil para Clientes</h3>
+        <p>Tus clientes podrán reservar citas desde su celular, elegir su especialista favorito, ver horarios disponibles y recibir recordatorios automáticos.</p>
+        <div class="features-mini">
+          <span>Reservas</span>
+          <span>Servicios</span>
+          <span>Especialistas</span>
+          <span>Recordatorios</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ MODULES ═══════ -->
+<section class="modules">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="icon-circle">🧩</span>
+      Módulos del Sistema
+    </div>
+    <h2 class="section-title reveal" style="color:white">¿Qué Incluye el Sistema?</h2>
+    <p class="section-desc reveal">8 módulos que trabajan juntos desde una sola plataforma.</p>
+
+    <div class="modules-grid">
+      <div class="module-card reveal">
+        <span class="mod-icon">👥</span>
+        <h3>Control de Empleados</h3>
+        <p>Horarios, roles, disponibilidad y seguimiento del personal de tu salón.</p>
+      </div>
+      <div class="module-card reveal reveal-delay-1">
+        <span class="mod-icon">📅</span>
+        <h3>Gestión de Citas</h3>
+        <p>Agenda organizada, reprogramaciones y recordatorios automáticos.</p>
+      </div>
+      <div class="module-card reveal reveal-delay-2">
+        <span class="mod-icon">💳</span>
+        <h3>Módulo de Pagos</h3>
+        <p>Historial de cobros, reportes de ingresos y control de pagos pendientes.</p>
+      </div>
+      <div class="module-card reveal reveal-delay-3">
+        <span class="mod-icon">🏦</span>
+        <h3>Control de Caja</h3>
+        <p>Apertura, cierre, supervisión de cobros y trazabilidad de movimientos.</p>
+      </div>
+      <div class="module-card reveal">
+        <span class="mod-icon">📊</span>
+        <h3>Gestor Contable</h3>
+        <p>Créditos, abonos, balances pendientes y cuentas por cobrar básicas.</p>
+      </div>
+      <div class="module-card reveal reveal-delay-1">
+        <span class="mod-icon">📦</span>
+        <h3>Control de Inventario</h3>
+        <p>Stock de productos, alertas de reposición y reportes de consumo.</p>
+      </div>
+      <div class="module-card reveal reveal-delay-2">
+        <span class="mod-icon">📱</span>
+        <h3>App para Clientes</h3>
+        <p>Reservas desde el celular, selección de servicios y especialistas.</p>
+      </div>
+      <div class="module-card reveal reveal-delay-3">
+        <span class="mod-icon">📈</span>
+        <h3>Panel Administrativo</h3>
+        <p>Dashboard con indicadores clave, gestión de usuarios y reportes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ MONEY CONTROL ═══════ -->
+<section class="money">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="icon-circle">🔒</span>
+      Control Financiero
+    </div>
+    <h2 class="section-title reveal">Transparencia y Seguridad<br>en Cada Cobro</h2>
+    <p class="section-desc reveal">Dos módulos especializados para que siempre sepas qué pasa con tu dinero.</p>
+
+    <div class="money-grid">
+      <div class="money-card reveal">
+        <div class="card-header">
+          <div class="icon-box">🏦</div>
+          <h3>Control de Caja</h3>
+        </div>
+        <ul>
+          <li><span class="check">✓</span> Apertura y cierre de caja diario</li>
+          <li><span class="check">✓</span> Registro de quién cobra y cuándo</li>
+          <li><span class="check">✓</span> Control por método de pago</li>
+          <li><span class="check">✓</span> Detección de diferencias en caja</li>
+          <li><span class="check">✓</span> Historial completo de movimientos</li>
+        </ul>
+      </div>
+      <div class="money-card reveal reveal-delay-1">
+        <div class="card-header">
+          <div class="icon-box">📊</div>
+          <h3>Gestor Contable Básico</h3>
+        </div>
+        <ul>
+          <li><span class="check">✓</span> Registro de créditos a clientes</li>
+          <li><span class="check">✓</span> Control de abonos parciales</li>
+          <li><span class="check">✓</span> Consulta de balances pendientes</li>
+          <li><span class="check">✓</span> Historial de pagos por cliente</li>
+          <li><span class="check">✓</span> Reportes de ingresos y cuentas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ BENEFITS ═══════ -->
+<section class="benefits">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="icon-circle">🚀</span>
+      Beneficios
+    </div>
+    <h2 class="section-title reveal">Lo Que Tu Negocio Ganará</h2>
+    <p class="section-desc reveal">Resultados reales desde el primer día de uso.</p>
+
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="b-icon">🎯</div>
+        <div>
+          <h3>Mayor Organización</h3>
+          <p>Toda la información de tu salón centralizada en un solo lugar, sin notas sueltas ni mensajes dispersos.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="b-icon">⏰</div>
+        <div>
+          <h3>Ahorro de Tiempo</h3>
+          <p>Menos tareas manuales y repetitivas. Tu equipo podrá dedicar más tiempo a atender clientes.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="b-icon">💰</div>
+        <div>
+          <h3>Control del Dinero</h3>
+          <p>Cada cobro queda registrado con fecha, hora, usuario y método de pago. Transparencia total.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="b-icon">📊</div>
+        <div>
+          <h3>Visión Clara</h3>
+          <p>Reportes e indicadores en tiempo real para tomar mejores decisiones sobre tu negocio.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="b-icon">😊</div>
+        <div>
+          <h3>Clientes Satisfechos</h3>
+          <p>Reservas fáciles desde el celular, recordatorios automáticos y un servicio más ágil y moderno.</p>
+        </div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="b-icon">🌱</div>
+        <div>
+          <h3>Listo para Crecer</h3>
+          <p>Una base profesional y escalable que te acompañará a medida que tu negocio crezca.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ OWNER VALUE ═══════ -->
+<section class="owner-value">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="icon-circle">💎</span>
+      Para Ti, Xiomara
+    </div>
+    <h2 class="section-title reveal">¿Qué Ganarás<br>con Este Sistema?</h2>
+    <p class="section-desc reveal">Como propietaria, esta inversión se traduce en beneficios que sentirás todos los días.</p>
+
+    <div class="owner-list">
+      <div class="owner-item reveal">
+        <span class="num">1</span>
+        <p>Más control sobre lo que sucede diariamente en tu negocio</p>
+      </div>
+      <div class="owner-item reveal reveal-delay-1">
+        <span class="num">2</span>
+        <p>Más tranquilidad al tener todo organizado y disponible</p>
+      </div>
+      <div class="owner-item reveal reveal-delay-1">
+        <span class="num">3</span>
+        <p>Más seguridad en la supervisión de cobros y manejo de caja</p>
+      </div>
+      <div class="owner-item reveal reveal-delay-2">
+        <span class="num">4</span>
+        <p>Control sobre clientes con crédito o balances pendientes</p>
+      </div>
+      <div class="owner-item reveal reveal-delay-2">
+        <span class="num">5</span>
+        <p>Capacidad de delegar funciones sin perder supervisión</p>
+      </div>
+      <div class="owner-item reveal reveal-delay-3">
+        <span class="num">6</span>
+        <p>Mejor imagen profesional frente a tus clientes</p>
+      </div>
+      <div class="owner-item reveal reveal-delay-3">
+        <span class="num">7</span>
+        <p>Una base sólida para tomar decisiones y crecer con orden</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TIMELINE ═══════ -->
+<section class="timeline-section">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="icon-circle">📋</span>
+      Proceso de Trabajo
+    </div>
+    <h2 class="section-title reveal">¿Cómo lo Hacemos?</h2>
+    <p class="section-desc reveal">Trabajamos en 5 etapas claras, con tu aprobación en cada paso.</p>
+
+    <div class="timeline">
+      <div class="timeline-step reveal">
+        <div class="step-num">1</div>
+        <h4>Entendimiento</h4>
+        <p>Escuchamos tus necesidades</p>
+        <span class="time-badge">1 semana</span>
+      </div>
+      <div class="timeline-step reveal reveal-delay-1">
+        <div class="step-num">2</div>
+        <h4>Diseño</h4>
+        <p>Te mostramos cómo se verá</p>
+        <span class="time-badge">1 semana</span>
+      </div>
+      <div class="timeline-step reveal reveal-delay-2">
+        <div class="step-num">3</div>
+        <h4>Desarrollo</h4>
+        <p>Construimos la plataforma</p>
+        <span class="time-badge">10 semanas</span>
+      </div>
+      <div class="timeline-step reveal reveal-delay-3">
+        <div class="step-num">4</div>
+        <h4>Pruebas</h4>
+        <p>Verificamos que todo funcione</p>
+        <span class="time-badge">1 semana</span>
+      </div>
+      <div class="timeline-step reveal reveal-delay-4">
+        <div class="step-num">5</div>
+        <h4>Entrega</h4>
+        <p>Entrenamiento y puesta en marcha</p>
+        <span class="time-badge">1 semana</span>
+      </div>
+    </div>
+
+    <div class="total-time reveal">
+      <span class="tt-icon">⏱️</span>
+      <span>Tiempo total estimado: <strong>14 semanas</strong></span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ INVESTMENT ═══════ -->
+<section class="investment">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="icon-circle">💎</span>
+      Inversión
+    </div>
+    <h2 class="section-title reveal" style="color:white">Tu Inversión en el Futuro<br>de Tu Negocio</h2>
+    <p class="section-desc reveal">Todo incluido: desarrollo, configuración, capacitación y soporte.</p>
+
+    <div class="price-hero reveal">
+      <div class="price-label">Inversión Total del Proyecto</div>
+      <div class="price-amount">US$ 6,557.38</div>
+      <div class="price-includes">Incluye desarrollo web + app móvil + capacitación + 3 meses de garantía</div>
+    </div>
+
+    <div class="payment-plan">
+      <div class="payment-step reveal">
+        <div class="pct">50%</div>
+        <div class="pct-desc">Al iniciar el proyecto</div>
+      </div>
+      <div class="payment-step reveal reveal-delay-1">
+        <div class="pct">30%</div>
+        <div class="pct-desc">Al presentar el avance funcional</div>
+      </div>
+      <div class="payment-step reveal reveal-delay-2">
+        <div class="pct">20%</div>
+        <div class="pct-desc">A la entrega y puesta en marcha</div>
+      </div>
+    </div>
+
+    <div class="guarantee-bar reveal">
+      <span class="g-icon">🛡️</span>
+      <p><strong>Garantía de 3 meses incluida</strong> — Corrección de errores sin costo adicional, soporte por correo electrónico y WhatsApp en horario laboral.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="cta">
+  <div class="container">
+    <h2 class="reveal">¿Damos el<br>Próximo Paso?</h2>
+    <p class="reveal">Estamos listos para ayudarte a transformar la manera en que tu salón funciona, atiende y crece.</p>
+    <a href="https://drive.google.com/file/d/1n2PcSnxNd4NeFbPAUAl4tY4erzMBVjQ_/view?usp=sharing" target="_blank" class="cta-btn reveal">
+      ¡Comencemos! 🚀
+    </a>
+    <div class="cta-footer reveal">
+      Stack Vision Software · República Dominicana · Marzo 2026
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Stack Vision Software. Todos los derechos reservados. Propuesta confidencial.</p>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth scroll for CTA
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
